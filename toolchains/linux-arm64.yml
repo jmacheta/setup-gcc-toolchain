@@ -14,6 +14,9 @@ arm:
   arm-none-eabi:
     description: ARM bare-metal (Cortex-M/R, no OS) — official ARM Ltd release
     versions:
+      "16.2.rel1":
+        url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/16.2.rel1/arm-gnu-toolchain-16.2.rel1-aarch64-arm-none-eabi.tar.xz
+        sha256: c31a799867bd47b532e24d3d330ca12f61799343e1140a0ab522f03847cc30e2
       "15.3.rel2":
         url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/15.3.rel2/arm-gnu-toolchain-15.3.rel2-aarch64-arm-none-eabi.tar.xz
         sha256: a0dc18893171d39dec82fd8d57eeab3da836fd3df4b61978db3eccbf4a6bb948
@@ -48,6 +51,9 @@ arm:
   aarch64-none-elf:
     description: AArch64 bare-metal (no OS) — official ARM Ltd release
     versions:
+      "16.2.rel1":
+        url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/16.2.rel1/arm-gnu-toolchain-16.2.rel1-aarch64-aarch64-none-elf.tar.xz
+        sha256: 71ae9ed16df5fc7a22667060ab8444e1a115be817dd2021909fa4141d5b727e4
       "15.3.rel2":
         url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/15.3.rel2/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-elf.tar.xz
         sha256: 63942f3f86e69d7beefa2b946bdb23437628529e7b29f97d32229f65d0905e40
@@ -82,6 +88,9 @@ arm:
   arm-none-linux-gnueabihf:
     description: AArch32 Linux (hard-float, glibc) — official ARM Ltd release
     versions:
+      "16.2.rel1":
+        url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/16.2.rel1/arm-gnu-toolchain-16.2.rel1-aarch64-arm-none-linux-gnueabihf.tar.xz
+        sha256: dc4c4523c1a071ee48f8f12c768c17a5a41b8c9936bd7b0f5e798789475be3e5
       "15.3.rel2":
         url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/15.3.rel2/arm-gnu-toolchain-15.3.rel2-aarch64-arm-none-linux-gnueabihf.tar.xz
         sha256: 41e5b0935cc0004994982258ea974f2af2a6b6bd5d90cdf409ef567808d311a4
@@ -116,6 +125,9 @@ arm:
   aarch64-none-linux-gnu:
     description: AArch64 Linux (glibc) — official ARM Ltd release
     versions:
+      "16.2.rel1":
+        url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/16.2.rel1/arm-gnu-toolchain-16.2.rel1-aarch64-aarch64-none-linux-gnu.tar.xz
+        sha256: 3705bf19c2183e7123e39640f39b613dc44f032be116bf2083d0b931d7ac8c1b
       "15.3.rel2":
         url: https://gitlab.arm.com/api/v4/projects/10698/packages/generic/gnu-toolchain/15.3.rel2/arm-gnu-toolchain-15.3.rel2-aarch64-aarch64-none-linux-gnu.tar.xz
         sha256: 995f738fb1497dc463c2cf8e86084a89241f8bd13c5660bbde2809bfc274c953
