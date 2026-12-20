@@ -468,9 +468,6 @@ espressif:
       "15.2.0_20251201":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251201/xtensa-esp-elf-15.2.0_20251201-aarch64-linux-gnu.tar.xz
         sha256: 7e3ff4da48839f5aa1f1cc7556d770e68e1a008dd2acef48e226a8f038a9eee3
-      "15.2.0_20251127":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251127/xtensa-esp-elf-15.2.0_20251127-aarch64-linux-gnu.tar.xz
-        sha256: 81d8c07f0e986966c53afee7fd2687769f01c319bb3eff08813e1070af2a6c21
       "15.2.0_20250929":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20250929/xtensa-esp-elf-15.2.0_20250929-aarch64-linux-gnu.tar.xz
         sha256: 2b79b7b8bf353e42dd1c0aa1d7f06dc681b2c7696d3d82e8cce73c78d0fc517c
@@ -483,18 +480,9 @@ espressif:
       "14.2.0_20260121":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-aarch64-linux-gnu.tar.xz
         sha256: 80ae10ce3d6c02e8c06213f03cac343c4ef6f0fbd89f28530b918f7a1006f1eb
-      "14.2.0_20251208":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251208/xtensa-esp-elf-14.2.0_20251208-aarch64-linux-gnu.tar.xz
-        sha256: bf27114cc3a5b39e6483ce665526c2831474ee5c350012bd85bbe910e46dee16
       "14.2.0_20251107":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251107/xtensa-esp-elf-14.2.0_20251107-aarch64-linux-gnu.tar.xz
         sha256: 571f1d3d4aa46f75d86f4c0f5c6c492fac6849de8345dae919875fa087c59591
-      "14.2.0_20251103":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251103/xtensa-esp-elf-14.2.0_20251103-aarch64-linux-gnu.tar.xz
-        sha256: b55ce23125ef7fc1f981273af168d543dd47e8c44aa305b0c74c37681c9fe6e0
-      "14.2.0_20251024":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251024/xtensa-esp-elf-14.2.0_20251024-aarch64-linux-gnu.tar.xz
-        sha256: 856529e1eab50a08b0dd46351c5613f6aed668084c29b7ee1e6cd8e3b57aca5e
       "14.2.0_20250730":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20250730/xtensa-esp-elf-14.2.0_20250730-aarch64-linux-gnu.tar.xz
         sha256: 916a3007a75c6e4b252cb1857a00657cd0c90ebc60fc265cfa0f4cd7d18ace5c
@@ -504,9 +492,6 @@ espressif:
       "14.2.0_20240906":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20240906/xtensa-esp-elf-14.2.0_20240906-aarch64-linux-gnu.tar.xz
         sha256: 13d593a288a94c7e29b5ac4cf872608dfb4c61a0378265f355134fc5e69d38cc
-      "13.2.0_20260203":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20260203/xtensa-esp-elf-13.2.0_20260203-aarch64-linux-gnu.tar.xz
-        sha256: 50ac3cec34922347da45f12c15db4f781eb61654c59ce56d17be1bc33daafe33
       "13.2.0_20250707":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20250707/xtensa-esp-elf-13.2.0_20250707-aarch64-linux-gnu.tar.xz
         sha256: 166c0a6268254acb6d7a72fa8953f3f569a63b1f2dc9adff752a52debb12a364
@@ -535,9 +520,6 @@ espressif:
       "15.2.0_20251201":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251201/riscv32-esp-elf-15.2.0_20251201-aarch64-linux-gnu.tar.xz
         sha256: 16ba372e9d48efbfc650ee3a942c030cffe6579e387cf2df5a2f5fb88936e2bc
-      "15.2.0_20251127":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251127/riscv32-esp-elf-15.2.0_20251127-aarch64-linux-gnu.tar.xz
-        sha256: 3f5b6ca0f3690100b6f8ed3f77078c6a76c07d71353d1c48b1f583218df1cab2
       "15.2.0_20250929":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20250929/riscv32-esp-elf-15.2.0_20250929-aarch64-linux-gnu.tar.xz
         sha256: d38feff577a343a9b0bab2d546e2b0c8ff7e3e6785dec941e8ea567b5c7a23b1
@@ -550,18 +532,9 @@ espressif:
       "14.2.0_20260121":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/riscv32-esp-elf-14.2.0_20260121-aarch64-linux-gnu.tar.xz
         sha256: 61bea5c55a6a5a592b97a822e7ee5f75618a00d24441ce15e3a06f57da7188c9
-      "14.2.0_20251208":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251208/riscv32-esp-elf-14.2.0_20251208-aarch64-linux-gnu.tar.xz
-        sha256: 5603027f6b0ffe1a06898ac17bb773071845088f8302f00bd80739ab08b5b96c
       "14.2.0_20251107":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251107/riscv32-esp-elf-14.2.0_20251107-aarch64-linux-gnu.tar.xz
         sha256: 072a553453691fbd98fe82b6efa9a2fa6beb7d2c90aed4463353bc33378e83bf
-      "14.2.0_20251103":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251103/riscv32-esp-elf-14.2.0_20251103-aarch64-linux-gnu.tar.xz
-        sha256: 1b179e8c1dbfcb6aae7eb354c3b58a1bbca7a0d4a48db15df8f682e2886cc72b
-      "14.2.0_20251024":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251024/riscv32-esp-elf-14.2.0_20251024-aarch64-linux-gnu.tar.xz
-        sha256: 84f6905ab6a5de63073719802f4597c5d27e045505886a5ad215366193b5aecd
       "14.2.0_20250730":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20250730/riscv32-esp-elf-14.2.0_20250730-aarch64-linux-gnu.tar.xz
         sha256: aaa865a2d9a6b7a042af814d14c0d28f0b17dc30d83c2a5b32b96e7c2ba3bacb
@@ -571,9 +544,6 @@ espressif:
       "14.2.0_20240906":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20240906/riscv32-esp-elf-14.2.0_20240906-aarch64-linux-gnu.tar.xz
         sha256: dfb8e029c09a5a5dba16fa8d9e5a5008a80b9c843467d863102ec5359f9b77d2
-      "13.2.0_20260203":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20260203/riscv32-esp-elf-13.2.0_20260203-aarch64-linux-gnu.tar.xz
-        sha256: f29ffae68ba1b1154db6637b1a8e5374807156b8f88e181347572c3e620cde4f
       "13.2.0_20250707":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20250707/riscv32-esp-elf-13.2.0_20250707-aarch64-linux-gnu.tar.xz
         sha256: c97ef1a0d7cf675ec1ba61c6733f4a821912d0af60575dbb9e90a80a0c6e598f

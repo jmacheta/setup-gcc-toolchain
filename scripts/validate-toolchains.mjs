@@ -12,12 +12,22 @@
  *   node scripts/validate-toolchains.mjs [--no-network] [--file <path>]
  *
  * Flags:
- *   --no-network   Skip URL reachability checks (structure + sha256 only)
- *   --file <path>  Validate a single file instead of all three defaults
- *   --concurrency  Max parallel HEAD requests (default: 20)
+ *   --no-network        Skip URL reachability checks (structure + sha256 only)
+ *   --file <path>       Validate a single file instead of all three defaults
+ *   --concurrency       Max parallel HEAD requests (default: 20)
+ *   --skip-known <ref>  Only check URLs not already in the database at git <ref>
+ *                       (a PR checks its own new entries, not upstream's state)
+ *   --prune             Remove entries whose URL is gone upstream (HTTP 404/410)
+ *                       from the YAML files instead of failing on them. Other
+ *                       unreachable URLs are reported but don't fail the run.
+ *   --out <path>        With --prune, write a Markdown report there
+ *
+ * With --prune in GitHub Actions ($GITHUB_OUTPUT set), writes
+ * `pruned=true|false` and `unreachable=true|false`.
  */
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, appendFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import https from "node:https";
 import http from "node:http";
 import path from "node:path";
@@ -40,6 +50,16 @@ const fileIdx = args.indexOf("--file");
 const singleFile = fileIdx !== -1 ? args[fileIdx + 1] : null;
 const concurrencyIdx = args.indexOf("--concurrency");
 const concurrency = concurrencyIdx !== -1 ? parseInt(args[concurrencyIdx + 1], 10) : 20;
+const skipKnownIdx = args.indexOf("--skip-known");
+const skipKnownRef = skipKnownIdx !== -1 ? args[skipKnownIdx + 1] : null;
+const prune = args.includes("--prune");
+const outIdx = args.indexOf("--out");
+const outPath = outIdx !== -1 ? args[outIdx + 1] : null;
+
+// Upstream deleted the file: the entry can never install again.
+const GONE_STATUSES = new Set([404, 410]);
+const pruned = []; // { file, loc, url }
+const unreachable = []; // { file, loc, url, why }
 
 const TOOLCHAINS_DIR = path.join(REPO_ROOT, "toolchains");
 
@@ -129,6 +149,35 @@ async function pool(tasks, limit) {
   }
   await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, worker));
   return Array.from({ length: tasks.length }, (_, i) => results.get(i));
+}
+
+/** URLs in the database file as it was at git `ref` (empty if the file didn't exist). */
+function knownUrlsAt(ref, filePath) {
+  const rel = path.relative(REPO_ROOT, filePath).split(path.sep).join("/");
+  let text;
+  try {
+    text = execFileSync("git", ["show", `${ref}:${rel}`], { cwd: REPO_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  } catch {
+    return new Set();
+  }
+  return new Set([...text.matchAll(/^\s+url:\s*(\S+)\s*$/gm)].map((m) => m[1]));
+}
+
+/** Drops the version entry holding `url` (its key line plus deeper-indented lines), keeping all other formatting. */
+function removeEntryByUrl(text, url) {
+  const lines = text.split("\n");
+  const urlLine = lines.findIndex((l) => l.trim() === `url: ${url}`);
+  if (urlLine === -1) throw new Error(`url not found: ${url}`);
+  const indentOf = (l) => l.length - l.trimStart().length;
+  const urlIndent = indentOf(lines[urlLine]);
+  let start = urlLine;
+  // eslint-disable-next-line security/detect-object-injection -- start is a bounded numeric index
+  while (start > 0 && indentOf(lines[start]) >= urlIndent) start--;
+  let end = urlLine + 1;
+  // eslint-disable-next-line security/detect-object-injection -- end is a bounded numeric index
+  while (end < lines.length && lines[end].trim() !== "" && indentOf(lines[end]) >= urlIndent) end++;
+  lines.splice(start, end - start);
+  return lines.join("\n");
 }
 
 // ── Validation ────────────────────────────────────────────────────────────────
@@ -226,7 +275,9 @@ async function validateFile(filePath) {
   }
 
   // Only check entries that have a URL and sha256 (others already warned above)
-  const toCheck = urlEntries.filter((e) => e.url);
+  const known = skipKnownRef ? knownUrlsAt(skipKnownRef, filePath) : new Set();
+  const toCheck = urlEntries.filter((e) => e.url && !known.has(e.url));
+  if (skipKnownRef) console.log(dim(`  (skipping ${urlEntries.length - toCheck.length} URLs already present at ${skipKnownRef})`));
   if (toCheck.length === 0) return;
 
   process.stdout.write(`  Checking ${toCheck.length} URLs`);
@@ -243,6 +294,26 @@ async function validateFile(filePath) {
 
   const results = await pool(tasks, concurrency);
   process.stdout.write("\n");
+
+  if (prune) {
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- filePath comes from a hardcoded list or an operator-supplied CLI flag
+    let text = readFileSync(filePath, "utf8");
+    for (const { entry, result } of results) {
+      if (result.ok) continue;
+      if (GONE_STATUSES.has(result.status)) {
+        text = removeEntryByUrl(text, entry.url);
+        pruned.push({ file: shortName, loc: entry.loc, url: entry.url });
+        console.log(`  ${yellow("-")} pruned ${entry.loc} (HTTP ${result.status})`);
+      } else {
+        const why = result.error ?? `HTTP ${result.status}`;
+        unreachable.push({ file: shortName, loc: entry.loc, url: entry.url, why });
+        console.log(`  ${yellow("!")} ${entry.loc}: unreachable (${why}), kept`);
+      }
+    }
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- filePath comes from a hardcoded list or an operator-supplied CLI flag
+    if (pruned.some((p) => p.file === shortName)) writeFileSync(filePath, text);
+    return;
+  }
 
   for (const { entry, result } of results) {
     if (!result.ok) {
@@ -263,6 +334,26 @@ if (!noNetwork) console.log(`Concurrency: ${concurrency} parallel HEAD requests`
 
 for (const file of DB_FILES) {
   await validateFile(file);
+}
+
+if (prune) {
+  const lines = [];
+  if (pruned.length > 0) {
+    lines.push("Removed in this PR — upstream deleted the file (HTTP 404/410):\n");
+    for (const p of pruned) lines.push(`- **${p.loc}** (${p.file}): ${p.url}`);
+    lines.push("");
+  }
+  if (unreachable.length > 0) {
+    lines.push("Unreachable but kept (may be transient — check by hand):\n");
+    for (const u of unreachable) lines.push(`- **${u.loc}** (${u.file}): ${u.why} — ${u.url}`);
+    lines.push("");
+  }
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- outPath is an operator-supplied CLI flag, not external input
+  if (outPath) writeFileSync(outPath, lines.join("\n") + (lines.length ? "\n" : ""));
+  if (process.env.GITHUB_OUTPUT) {
+    // eslint-disable-next-line security/detect-non-literal-fs-filename -- GITHUB_OUTPUT is set by the CI runner itself
+    appendFileSync(process.env.GITHUB_OUTPUT, `pruned=${pruned.length > 0}\nunreachable=${unreachable.length > 0}\n`);
+  }
 }
 
 console.log(`\n${dim("─".repeat(60))}`);

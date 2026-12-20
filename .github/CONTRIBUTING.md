@@ -53,6 +53,8 @@ Version keys are the vendor's own release names, without tag prefixes such as `v
 
 [`check-new-versions.yml`](workflows/check-new-versions.yml) runs weekly. It looks for newer releases of toolchains hosted on GitHub Releases (xPack, Espressif, ZakKemble, WinLibs) and Arm's GitLab, adds the matching entries with the vendor's published sha256, runs `npm run validate`, `npm run typecheck` and `npm test`, and opens or updates a pull request plus a tracking issue. Releases it can't match are listed in the issue for manual review. Toolchains it can't check (Bootlin, and any other host) are listed as "manual update": add their versions by hand.
 
+The same run checks every URL in the database. Entries whose file the vendor deleted (HTTP 404/410) are removed in that pull request; other unreachable URLs (timeouts, 5xx) are kept and listed in the issue. That is why no other workflow fails on a dead upstream URL: pull request CI checks only the URLs the pull request adds.
+
 The bot's pull request is created with `GITHUB_TOKEN`, which by GitHub's design starts no `pull_request` workflows, so the bot starts `ci.yml` on its branch with `workflow_dispatch` instead. A personal access token or GitHub App token in the workflow would make PR CI run normally; the repository deliberately keeps no such secret.
 
 ## Adding a toolchain version
@@ -62,7 +64,7 @@ The bot's pull request is created with `GITHUB_TOKEN`, which by GitHub's design 
 3. Add the entry to every `toolchains/<platform>.yml` the vendor publishes it for, newest first.
 4. Run `npm run validate`, and `npm run validate:full` to check the URLs.
 
-Pull request CI checks the database structure and runs the unit tests and a few smoke installs; it does not install every new entry. Add a row to a smoke matrix (`ci.yml`, or `weekly.yml`/`monthly.yml`) if a version needs its own check.
+Pull request CI checks the database structure and the reachability of the URLs it adds, and runs the unit tests and a few smoke installs; it does not install every new entry. Add a row to a smoke matrix (`ci.yml`, or `weekly.yml`/`monthly.yml`) if a version needs its own check.
 
 ## Adding a toolchain
 
