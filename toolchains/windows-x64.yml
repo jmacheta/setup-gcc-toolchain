@@ -441,9 +441,6 @@ espressif:
       "15.2.0_20251201":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251201/xtensa-esp-elf-15.2.0_20251201-x86_64-w64-mingw32.zip
         sha256: 963667e4d8f79010d8b443741bbe89633bcdbbe478dc68f18df9fc68561404da
-      "15.2.0_20251127":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251127/xtensa-esp-elf-15.2.0_20251127-x86_64-w64-mingw32.zip
-        sha256: 04d01e5b2113e0793e5ce843d31dec5755e9018c8b53c12cfd087ae551933fae
       "15.2.0_20250929":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20250929/xtensa-esp-elf-15.2.0_20250929-x86_64-w64-mingw32.zip
         sha256: e352f10b641b537384df6c20a128316f27895f90d0b417f7313e58d1418e0768
@@ -456,18 +453,9 @@ espressif:
       "14.2.0_20260121":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/xtensa-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip
         sha256: 82cbe0353c2e7c96acc8755c854aaa2d93d346c6a378fc692e60b3912c560108
-      "14.2.0_20251208":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251208/xtensa-esp-elf-14.2.0_20251208-x86_64-w64-mingw32.zip
-        sha256: 9295d0d2f847c1424d81c88f0b4064bbc72224bf7b93a50d12893a99e13b154f
       "14.2.0_20251107":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251107/xtensa-esp-elf-14.2.0_20251107-x86_64-w64-mingw32.zip
         sha256: b0de5062da2f05d1773d1537421134e2a7517bd74a06c3b5763b07f94e38bece
-      "14.2.0_20251103":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251103/xtensa-esp-elf-14.2.0_20251103-x86_64-w64-mingw32.zip
-        sha256: 3f7bbfa8b79926991f99c58a5a5c2da74d25b65bee0f8bd4757af349df192183
-      "14.2.0_20251024":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251024/xtensa-esp-elf-14.2.0_20251024-x86_64-w64-mingw32.zip
-        sha256: 7e3ba9aa6628af100498a10e8470876e623e29e90166e564fe6ff27cc0cea09d
       "14.2.0_20250730":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20250730/xtensa-esp-elf-14.2.0_20250730-x86_64-w64-mingw32.zip
         sha256: 9ce39218884cfbf428f9f6b1cb6afd9341e327f5e1a8d1d0369c21ae6e3b0828
@@ -477,9 +465,6 @@ espressif:
       "14.2.0_20240906":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20240906/xtensa-esp-elf-14.2.0_20240906-x86_64-w64-mingw32.zip
         sha256: 5691206046de955bd503f320afadc40105bdb457bb7898ca1230365ac7084a00
-      "13.2.0_20260203":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20260203/xtensa-esp-elf-13.2.0_20260203-x86_64-w64-mingw32.zip
-        sha256: 9bf3e950d72e18f648b8a4d1d49427750715bd47c0dc261f715179a7aaa53330
       "13.2.0_20250707":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20250707/xtensa-esp-elf-13.2.0_20250707-x86_64-w64-mingw32.zip
         sha256: e0eae3964d603d15fca309d2c02af40c25429ced443460b9cb07980b261e5069
@@ -508,9 +493,6 @@ espressif:
       "15.2.0_20251201":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251201/riscv32-esp-elf-15.2.0_20251201-x86_64-w64-mingw32.zip
         sha256: 20eac8ca3e8496f9f8b3942202571c8ee1203e0a4516858b68f8cdcab0e72076
-      "15.2.0_20251127":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20251127/riscv32-esp-elf-15.2.0_20251127-x86_64-w64-mingw32.zip
-        sha256: 31067e8afe342850227d6d7da407f0db61e5d584e0b724fec7dbddc298f97850
       "15.2.0_20250929":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-15.2.0_20250929/riscv32-esp-elf-15.2.0_20250929-x86_64-w64-mingw32.zip
         sha256: b30e667cbcddbe08415a049489380b0a484e5ed243d0f1f4dbb6891b5e5e2252
@@ -523,18 +505,9 @@ espressif:
       "14.2.0_20260121":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20260121/riscv32-esp-elf-14.2.0_20260121-x86_64-w64-mingw32.zip
         sha256: c2734714e59f684b74d1cb278f75b4ae9ec546aa1e55d73786ef039410e4a8f7
-      "14.2.0_20251208":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251208/riscv32-esp-elf-14.2.0_20251208-x86_64-w64-mingw32.zip
-        sha256: 74d1d2a018eea6705fa34d6c5387729b85843cb829a58b287cc6074a92f7184f
       "14.2.0_20251107":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251107/riscv32-esp-elf-14.2.0_20251107-x86_64-w64-mingw32.zip
         sha256: 373abecd1cdfd480b09b8659e319e636064f99fec46f635a05c5413e5f009c05
-      "14.2.0_20251103":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251103/riscv32-esp-elf-14.2.0_20251103-x86_64-w64-mingw32.zip
-        sha256: 7a0e567f50e3f5689415d1f3a2f3c8de250df85c866d0e668a2c57f2e2651faa
-      "14.2.0_20251024":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20251024/riscv32-esp-elf-14.2.0_20251024-x86_64-w64-mingw32.zip
-        sha256: ce15bb0d95021c5c80589cd4f2e7718716b8dbe0c2afd59ced966eafbca61d3f
       "14.2.0_20250730":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20250730/riscv32-esp-elf-14.2.0_20250730-x86_64-w64-mingw32.zip
         sha256: a41e5219f0ff66cde3da3ac096b55d60fef4a1fb746590893c4c47f5437f192a
@@ -544,9 +517,6 @@ espressif:
       "14.2.0_20240906":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-14.2.0_20240906/riscv32-esp-elf-14.2.0_20240906-x86_64-w64-mingw32.zip
         sha256: 3631a8a8a72b9860fd823674918d118c696f920849c783f673b86adceeeeea7a
-      "13.2.0_20260203":
-        url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20260203/riscv32-esp-elf-13.2.0_20260203-x86_64-w64-mingw32.zip
-        sha256: 1e8d1aaa1159cea567b61acdd8d34de8ad5309d844a9519c2faea1d870132bb2
       "13.2.0_20250707":
         url: https://github.com/espressif/crosstool-NG/releases/download/esp-13.2.0_20250707/riscv32-esp-elf-13.2.0_20250707-x86_64-w64-mingw32.zip
         sha256: 79a65a85be948c2d64972314d785f13f4984acca556166422dbc23814c591c3b

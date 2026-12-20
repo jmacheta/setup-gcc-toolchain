@@ -14,8 +14,8 @@ jobs:
     name: Check vendors for newer releases
     runs-on: ubuntu-latest
     outputs:
-      updated: ${{ steps.check.outputs.updated }}
-      unresolved: ${{ steps.check.outputs.unresolved }}
+      updated: ${{ steps.check.outputs.updated == 'true' || steps.prune.outputs.pruned == 'true' }}
+      unresolved: ${{ steps.check.outputs.unresolved == 'true' || steps.prune.outputs.unreachable == 'true' }}
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
@@ -28,22 +28,30 @@ jobs:
 
       - run: npm ci
 
+      # Vendors sometimes delete old releases: drop entries whose file is gone (HTTP 404/410)
+      # in the same PR, instead of letting every CI run fail on them.
+      - name: Remove entries deleted upstream
+        id: prune
+        run: node scripts/validate-toolchains.mjs --prune --concurrency 30 --out pruned-report.md
+
       - name: Check vendors and patch database
         id: check
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/check-new-versions.mjs --out new-versions-report.md
+        run: |
+          node scripts/check-new-versions.mjs --out versions-report.md
+          cat pruned-report.md versions-report.md > new-versions-report.md
 
       # The PR this job opens gets no CI run of its own (see CONTRIBUTING.md), so check here.
       - name: Validate and test the patched database
-        if: steps.check.outputs.updated == 'true'
+        if: steps.check.outputs.updated == 'true' || steps.prune.outputs.pruned == 'true'
         run: |
           npm run validate
           npm run typecheck
           npm test
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: steps.check.outputs.updated == 'true' || steps.check.outputs.unresolved == 'true'
+        if: steps.check.outputs.updated == 'true' || steps.check.outputs.unresolved == 'true' || steps.prune.outputs.pruned == 'true' || steps.prune.outputs.unreachable == 'true'
         with:
           name: new-versions
           path: |
@@ -73,14 +81,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
-            --search "in:title \"New upstream toolchain versions\"" \
+            --search "in:title \"Toolchain database updates\"" \
             --json number --jq '.[0].number')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file new-versions-report.md
             echo "number=$existing" >> "$GITHUB_OUTPUT"
           else
             url=$(gh issue create --repo "$GITHUB_REPOSITORY" \
-              --title "New upstream toolchain versions available" \
+              --title "Toolchain database updates needed" \
               --body-file new-versions-report.md)
             echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
           fi
@@ -101,7 +109,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
           git add toolchains/
-          git commit -m "Update toolchain database with newer upstream releases"
+          git commit -m "Update toolchain database from upstream"
           git push --force origin "$branch"
 
           existing_pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state open --json number --jq '.[0].number')
@@ -109,7 +117,7 @@ jobs:
             gh pr edit "$existing_pr" --repo "$GITHUB_REPOSITORY" --body-file pr-body.md
           else
             gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base main \
-              --title "Update toolchain database with newer upstream releases" \
+              --title "Update toolchain database from upstream" \
               --body-file pr-body.md
           fi
 
